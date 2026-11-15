@@ -1,13 +1,14 @@
 <script lang="ts">
 	import './layout.css';
+	import { YaxaApp } from 'yaxa-svelte';
 	import {
-		YaxaApp,
 		Seo,
 		Favicons,
 		generateSoftwareApplicationSchema,
+		generateSoftwareSourceCodeSchema,
 		generateOrganizationSchema,
 		generateWebSiteSchema
-	} from 'yaxa-svelte';
+	} from 'yaxa-svelte/seo';
 	import { siteConfig } from '#lib/site.config.js';
 	import AppFooter from '#lib/components/AppFooter.svelte';
 
@@ -15,6 +16,7 @@
 
 	const richSchemas = [
 		generateSoftwareApplicationSchema(siteConfig),
+		generateSoftwareSourceCodeSchema(siteConfig),
 		generateOrganizationSchema(siteConfig),
 		generateWebSiteSchema(siteConfig)
 	];

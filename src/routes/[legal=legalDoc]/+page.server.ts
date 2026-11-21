@@ -1,9 +1,17 @@
-import type { PageServerLoad } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { definePageSeo } from 'yaxa-svelte/seo';
 import { siteConfig } from '#lib/site.config.js';
 
+export const prerender = true;
+
 type LegalType = 'privacy' | 'terms' | 'refunds' | 'impressum';
+
+export const entries: EntryGenerator = () => [
+	{ legal: 'privacy' },
+	{ legal: 'terms' },
+	{ legal: 'impressum' }
+];
 
 const legalMeta: Record<LegalType, { title: string; description: string }> = {
 	privacy: {

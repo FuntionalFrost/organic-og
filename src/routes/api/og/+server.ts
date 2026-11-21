@@ -19,6 +19,8 @@ import {
 import { fetchRemoteImageAsDataUri } from '#lib/server/og/imageFetcher.js';
 import { getCachedImage, setCachedImage } from '#lib/server/og/cache.js';
 
+export const prerender = false;
+
 export const OPTIONS: RequestHandler = async () => {
 	return new Response(null, {
 		status: 204,

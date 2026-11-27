@@ -1,12 +1,10 @@
 <script lang="ts">
-	import { Seo, LegalDocument, Button } from 'yaxa-svelte';
+	import { LegalDocument, Button } from 'yaxa-svelte';
 	import { siteConfig } from '#lib/site.config.js';
 	import { ArrowLeft } from '@lucide/svelte';
 
 	let { data } = $props();
 </script>
-
-<Seo title={data.title} description={data.description} canonical={data.canonical} />
 
 <div class="min-h-screen bg-neutral-50 py-8 transition-colors dark:bg-neutral-950">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

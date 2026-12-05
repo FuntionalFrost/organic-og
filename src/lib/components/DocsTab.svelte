@@ -102,7 +102,7 @@
 			param: 'font',
 			type: 'string',
 			default: 'inter',
-			desc: 'Typography family: inter, mono, outfit, serif'
+			desc: 'Typography family: inter (bundled for PNG & SVG), plus mono, outfit, serif font stacks in SVG mode'
 		},
 		{
 			param: 'bg / accent / textColor',
@@ -145,6 +145,18 @@
 			type: 'string (URL)',
 			default: "''",
 			desc: 'Remote brand logo, avatar, or cover art'
+		},
+		{
+			param: 'price / rating',
+			type: 'string',
+			default: "''",
+			desc: 'E-commerce product price label and star rating text'
+		},
+		{
+			param: 'stars / forks / language',
+			type: 'string',
+			default: "'' / 'TypeScript'",
+			desc: 'GitHub repository metrics and primary language tag'
 		},
 		{
 			param: 'episode / host / guest / duration',
@@ -295,8 +307,10 @@
 					<span class="text-emerald-500 dark:text-emerald-400">🛡️</span>
 					<span>
 						2. HMAC URL Signature (<code
-							class="font-mono text-xs text-emerald-600 dark:text-emerald-300">s=</code
-						>)
+							class="font-mono text-xs text-emerald-600 dark:text-emerald-300"
+						>
+							s=
+						</code>)
 					</span>
 				</div>
 				<p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">

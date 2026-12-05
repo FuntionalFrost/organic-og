@@ -35,21 +35,14 @@
 		<MetricCard
 			title="Total Generated Images"
 			value={totalRenders.toLocaleString()}
-			change={totalRenders > 0 ? 32 : 0}
 			changePeriod="across all tokens"
-			sparkline={[20, 45, 80, 110, 190, 280, Math.max(300, totalRenders || 300)]}
-			sparklineColor="success"
 			variant="outline"
 		/>
 
 		<MetricCard
 			title="Active API Tokens"
 			value={keysList.length}
-			change={keysList.length > 0 ? 1 : 0}
-			changeType="absolute"
 			changePeriod="active credentials"
-			sparkline={[1, 1, 2, 2, 3, 3, Math.max(3, keysList.length || 3)]}
-			sparklineColor="primary"
 			variant="outline"
 		/>
 
@@ -73,12 +66,13 @@
 				{#if col.key === 'name'}
 					<span class="font-medium text-neutral-900 dark:text-neutral-100">{item.name}</span>
 				{:else if col.key === 'prefix'}
-					<span class="font-mono text-xs text-neutral-600 dark:text-neutral-400">{item.prefix}</span
-					>
+					<span class="font-mono text-xs text-neutral-600 dark:text-neutral-400">
+						{item.prefix}
+					</span>
 				{:else if col.key === 'totalRenders'}
-					<span class="text-xs font-semibold text-neutral-700 dark:text-neutral-300"
-						>{item.totalRenders.toLocaleString()} renders</span
-					>
+					<span class="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+						{item.totalRenders.toLocaleString()} renders
+					</span>
 				{:else if col.key === 'status'}
 					<Badge color={item.isActive ? 'success' : 'neutral'} variant="subtle" size="xs">
 						{item.isActive ? 'Active' : 'Inactive'}

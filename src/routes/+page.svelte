@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import { afterNavigate, invalidateAll } from '$app/navigation';
 	import {
 		Tabs,
 		Button,
@@ -47,6 +48,27 @@
 	const colorMode = useColorMode();
 	let activeTab = $state('studio');
 	let isCommandPaletteOpen = $state(false);
+
+	const VALID_TABS = ['studio', 'keys', 'docs', 'analytics'];
+	function syncTabFromHash(hashValue?: string) {
+		const hash = (hashValue ?? window.location.hash).replace(/^#/, '');
+		if (VALID_TABS.includes(hash)) {
+			activeTab = hash;
+		}
+	}
+
+	onMount(() => {
+		syncTabFromHash();
+		const handleHashChange = () => syncTabFromHash();
+		window.addEventListener('hashchange', handleHashChange);
+		return () => window.removeEventListener('hashchange', handleHashChange);
+	});
+
+	afterNavigate(({ to }) => {
+		if (to?.url.hash) {
+			syncTabFromHash(to.url.hash);
+		}
+	});
 	const tabItems = [
 		{ label: 'Studio', value: 'studio', icon: Sliders },
 		{ label: 'API Keys', value: 'keys', icon: Key },
@@ -205,14 +227,15 @@
 			const res = await fetch(targetUrl);
 			const blob = await res.blob();
 			const blobUrl = URL.createObjectURL(blob);
+			const ext = studioForm.format === 'svg' ? 'svg' : 'png';
 			const a = document.createElement('a');
 			a.href = blobUrl;
-			a.download = `og-${studioForm.template}-${Date.now()}.png`;
+			a.download = `og-${studioForm.template}-${Date.now()}.${ext}`;
 			document.body.appendChild(a);
 			a.click();
 			document.body.removeChild(a);
 			URL.revokeObjectURL(blobUrl);
-			toast.success('PNG image downloaded!');
+			toast.success(`${ext.toUpperCase()} image downloaded!`);
 		} catch {
 			toast.error('Failed to download image.');
 		}
@@ -234,7 +257,7 @@
 		{
 			id: 'nav-keys',
 			label: 'API Tokens & Telemetry',
-			description: 'Manage HMAC signing keys and monitor API usage',
+			description: 'Manage Bearer API tokens and monitor API usage',
 			icon: Key,
 			shortcut: '2',
 			group: 'Navigation',
@@ -293,7 +316,7 @@
 		{
 			id: 'tpl-blog',
 			label: 'Blog Hero Template',
-			description: 'Editorial article header with reading time & tags',
+			description: 'Editorial article header with badge, title, excerpt & branding',
 			icon: BookOpen,
 			group: 'Templates',
 			onSelect: () => {
@@ -433,8 +456,8 @@
 		},
 		{
 			id: 'act-download',
-			label: 'Download PNG Asset',
-			description: 'Download the rendered 1200x630 PNG directly',
+			label: 'Download OG Asset',
+			description: 'Download the rendered 1200x630 PNG or SVG asset',
 			icon: Download,
 			group: 'Actions',
 			onSelect: () => downloadImage()
@@ -755,7 +778,7 @@
 	</header>
 
 	<!-- Tab Panels -->
-	<div class="flex flex-1 flex-col">
+	<div id={activeTab} class="flex flex-1 flex-col">
 		{#if activeTab === 'studio'}
 			<StudioTab
 				bind:studioState={studioForm}

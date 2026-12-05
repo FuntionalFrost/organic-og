@@ -39,72 +39,33 @@
 		</div>
 	</div>
 
-	<!-- KPI Summary Cards with Native yaxa-svelte Sparklines -->
+	<!-- KPI Summary Cards -->
 	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 		<MetricCard
 			title="Total Renders"
 			value={analyticsData?.metrics.totalRenders ?? 0}
-			change={24}
-			changePeriod="vs last 24h"
-			sparkline={[
-				12,
-				19,
-				28,
-				35,
-				42,
-				68,
-				85,
-				Math.max(90, analyticsData?.metrics.totalRenders || 90)
-			]}
-			sparklineColor="primary"
+			changePeriod="all logged renders"
 			variant="outline"
 		/>
 
 		<MetricCard
 			title="Cache Hit Rate"
 			value={`${analyticsData?.metrics.cacheHitRate ?? 0}%`}
-			change={5.2}
-			changePeriod="efficiency"
-			sparkline={[
-				60,
-				68,
-				75,
-				72,
-				80,
-				88,
-				92,
-				Math.max(90, analyticsData?.metrics.cacheHitRate || 95)
-			]}
-			sparklineColor="success"
+			changePeriod="cache efficiency"
 			variant="outline"
 		/>
 
 		<MetricCard
 			title="Active API Keys"
 			value={analyticsData?.metrics.activeKeys ?? 0}
-			change={1}
-			changeType="absolute"
-			changePeriod="credentials"
-			sparkline={[1, 2, 2, 3, 4, 4, 5, Math.max(5, analyticsData?.metrics.activeKeys || 5)]}
-			sparklineColor="warning"
+			changePeriod="registered credentials"
 			variant="outline"
 		/>
 
 		<MetricCard
 			title="Cache Hits"
 			value={(analyticsData?.metrics.cacheHits ?? 0).toLocaleString()}
-			change={18}
-			changePeriod="bandwidth saved"
-			sparkline={[
-				20,
-				45,
-				70,
-				110,
-				160,
-				220,
-				Math.max(250, analyticsData?.metrics.cacheHits || 250)
-			]}
-			sparklineColor="primary"
+			changePeriod="served from cache"
 			variant="outline"
 		/>
 	</div>

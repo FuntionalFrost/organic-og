@@ -17,7 +17,7 @@
 - **⚡ Sub-10ms Generation**: Built with native SVG generation and Rust-powered Resvg rasterization (`@resvg/resvg-js`) — completely free of Chromium, Puppeteer, or slow WASM emulators.
 - **🎨 9 Designer Templates**:
   - `saas` — Launch cards with badge, title, subtitle, and branding.
-  - `blog` — Editorial article heroes with author avatars and reading times.
+  - `blog` — Editorial article heroes with optional logo/badge, title, excerpt, and site name.
   - `minimal` — High-contrast, minimalist border layouts.
   - `ecommerce` — Dynamic product cards with price tags, star ratings, and promo badges.
   - `github` — Developer repository preview with star/fork counts and language tags.
@@ -29,7 +29,7 @@
   - `PNG` — High-DPI rasterized social cards (1200×630) for Twitter, Discord, WhatsApp, and LinkedIn.
   - `SVG` — Direct sub-millisecond vector streaming (`format=svg`) for interactive README embeds and web icons.
 - **🪄 Visual Customization**:
-  - **Typography**: Inter Sans, JetBrains Mono, Outfit Modern, and Playfair Serif.
+  - **Typography**: Inter Sans (bundled for PNG & SVG), plus JetBrains Mono, Outfit Modern, and Playfair Serif font stacks in `SVG` mode (`format=svg`).
   - **Patterns**: None, Tech Grid, Dot Matrix, and Glow Accent overlays.
   - **Custom Colors**: Full hex override support for background, accent, and text colors.
 - **🔒 HMAC-SHA256 Signing**: Cryptographic URL tampering protection prevents unauthorized query alterations.
@@ -113,34 +113,44 @@ GET /api/og?template=saas&title=Hello+World&badge=v1.0&theme=brand&format=png
 
 #### Query Parameters
 
-| Parameter     | Type     | Default      | Description                                                                                |
-| :------------ | :------- | :----------- | :----------------------------------------------------------------------------------------- |
-| `template`    | `string` | `saas`       | `saas`, `blog`, `minimal`, `ecommerce`, `github`, `podcast`, `event`, `quote`, `changelog` |
-| `title`       | `string` | `Organic-OG` | Main headline text (up to 200 chars)                                                       |
-| `description` | `string` | `''`         | Body excerpt or subtitle                                                                   |
-| `siteName`    | `string` | `''`         | Site domain, podcast show, or repository name                                              |
-| `badge`       | `string` | `''`         | Eyebrow pill tag or category                                                               |
-| `theme`       | `string` | `dark`       | `brand`, `dark`, `light`                                                                   |
-| `format`      | `string` | `png`        | `png` (1200×630) or `svg` (vector)                                                         |
-| `font`        | `string` | `inter`      | `inter`, `mono`, `outfit`, `serif`                                                         |
-| `pattern`     | `string` | `none`       | `none`, `grid`, `dots`, `glow`                                                             |
-| `bg`          | `hex`    | `''`         | Custom background override (e.g. `%230f172a`)                                              |
-| `accent`      | `hex`    | `''`         | Custom accent color override (e.g. `%233b82f6`)                                            |
-| `textColor`   | `hex`    | `''`         | Custom text color override (e.g. `%23ffffff`)                                              |
-| `logoUrl`     | `string` | `''`         | Remote URL for logo or avatar (auto-converted to data URI)                                 |
-| `s`           | `string` | `''`         | HMAC-SHA256 signature for URL validation                                                   |
+| Parameter                                 | Type     | Default               | Description                                                                                |
+| :---------------------------------------- | :------- | :-------------------- | :----------------------------------------------------------------------------------------- |
+| `template`                                | `string` | `saas`                | `saas`, `blog`, `minimal`, `ecommerce`, `github`, `podcast`, `event`, `quote`, `changelog` |
+| `title`                                   | `string` | `Organic-OG`          | Main headline text (up to 200 chars)                                                       |
+| `description`                             | `string` | `''`                  | Body excerpt or subtitle                                                                   |
+| `siteName`                                | `string` | `''`                  | Site domain, podcast show, or repository name                                              |
+| `badge`                                   | `string` | `''`                  | Eyebrow pill tag or category                                                               |
+| `theme`                                   | `string` | `dark`                | `brand`, `dark`, `light`                                                                   |
+| `format`                                  | `string` | `png`                 | `png` (1200×630) or `svg` (vector)                                                         |
+| `font`                                    | `string` | `inter`               | `inter` (bundled for PNG), plus `mono`, `outfit`, `serif` (vector SVG stacks)              |
+| `pattern`                                 | `string` | `none`                | `none`, `grid`, `dots`, `glow`                                                             |
+| `bg`                                      | `hex`    | `''`                  | Custom background override (e.g. `%230f172a`)                                              |
+| `accent`                                  | `hex`    | `''`                  | Custom accent color override (e.g. `%233b82f6`)                                            |
+| `textColor`                               | `hex`    | `''`                  | Custom text color override (e.g. `%23ffffff`)                                              |
+| `logoUrl`                                 | `string` | `''`                  | Remote URL for logo or avatar (`avatarUrl` alias supported; converted to data URI)         |
+| `price` / `rating`                        | `string` | `''`                  | E-commerce price label and rating text                                                     |
+| `stars` / `forks` / `language`            | `string` | `''` / `'TypeScript'` | GitHub repository metrics and primary language                                             |
+| `episode` / `host` / `guest` / `duration` | `string` | `''`                  | Podcast metadata                                                                           |
+| `eventDate` / `location` / `speaker`      | `string` | `''`                  | Event and conference metadata                                                              |
+| `author` / `handle` / `role`              | `string` | `''`                  | Quote and testimonial attribution                                                          |
+| `version` / `items`                       | `string` | `''`                  | Changelog version badge and pipe-separated highlights                                      |
+| `s`                                       | `string` | `''`                  | HMAC-SHA256 signature for URL validation                                                   |
 
-### 2. URL Signing (HMAC-SHA256)
+### 2. Authentication & URL Signing
 
-For server-side generation without exposing private secrets in the browser:
+Requests to `/api/og` support either `Authorization: Bearer <api_key>` headers (for backend/CI automation) or an `HMAC-SHA256` query signature (`s=`) for public `<meta>` tags. Keys must be sorted alphabetically before signing to match canonical server verification:
 
 ```typescript
-import { createHmac } from 'crypto';
+import { createHmac } from 'node:crypto';
 
 function signOgUrl(params: Record<string, string>, secret: string): string {
-	const query = new URLSearchParams(params).toString();
-	const signature = createHmac('sha256', secret).update(query).digest('hex').slice(0, 16);
-	return `https://your-domain.com/api/og?${query}&s=${signature}`;
+	const canonical = Object.keys(params)
+		.filter((key) => key !== 's' && key !== 'apiKey')
+		.sort()
+		.map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(params[key] ?? '')}`)
+		.join('&');
+	const signature = createHmac('sha256', secret).update(canonical).digest('hex').slice(0, 16);
+	return `https://your-domain.com/api/og?${canonical}&s=${signature}`;
 }
 ```
 
@@ -178,4 +188,4 @@ pnpm run build
 
 ## 📄 License
 
-This project is licensed under the permissive **MIT License** — see the [LICENSE](LICENSE) file for details. Built with ❤️ by FunctionalFrost and the Organic-OG community.
+This project is licensed under the permissive **MIT License** — see the [LICENSE](LICENSE) file for details. Built with ❤️ by FuntionalFrost and the Organic-OG community.

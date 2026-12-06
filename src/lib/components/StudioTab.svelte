@@ -27,6 +27,7 @@
 		signatureToken: string;
 		isRendering: boolean;
 		baseUrl: string;
+		ondownload?: () => void;
 	}
 
 	let {
@@ -34,7 +35,8 @@
 		signedPreviewUrl,
 		signatureToken,
 		isRendering,
-		baseUrl
+		baseUrl,
+		ondownload
 	}: Props = $props();
 
 	const clipboard = useClipboard();
@@ -417,28 +419,23 @@
 						placeholder={studioState.template === 'github' ? 'github.com / owner' : 'mybrand.com'}
 					/>
 				</FormField>
-				{#if studioState.template !== 'github'}
+				{#if studioState.template === 'podcast'}
+					<FormField label="Episode Number">
+						<Input bind:value={studioState.episode} placeholder="EPISODE #42" />
+					</FormField>
+				{:else if studioState.template === 'event'}
+					<FormField label="Event Date">
+						<Input bind:value={studioState.eventDate} placeholder="OCTOBER 15, 2026" />
+					</FormField>
+				{:else if studioState.template === 'changelog'}
+					<FormField label="Release Version">
+						<Input bind:value={studioState.version} placeholder="v2.5.0 Release" />
+					</FormField>
+				{:else if studioState.template !== 'github'}
 					<FormField
-						label={studioState.template === 'ecommerce'
-							? 'Promotion Tag'
-							: studioState.template === 'podcast'
-								? 'Episode Number'
-								: studioState.template === 'event'
-									? 'Event Date'
-									: studioState.template === 'changelog'
-										? 'Release Version'
-										: 'Badge / Category'}
+						label={studioState.template === 'ecommerce' ? 'Promotion Tag' : 'Badge / Category'}
 					>
-						<Input
-							bind:value={studioState.badge}
-							placeholder={studioState.template === 'podcast'
-								? 'EPISODE #42'
-								: studioState.template === 'event'
-									? 'OCTOBER 15, 2026'
-									: studioState.template === 'changelog'
-										? 'v2.5.0 Release'
-										: 'Tutorial'}
-						/>
+						<Input bind:value={studioState.badge} placeholder="Tutorial" />
 					</FormField>
 				{/if}
 			</div>
@@ -576,7 +573,7 @@
 			</div>
 			<!-- Mode Switcher Buttons -->
 			<div
-				class="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-900"
+				class="flex flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-900"
 			>
 				{#each previewModes as m (m.value)}
 					<button
@@ -812,11 +809,28 @@
 					Signed Embed Code ({studioState.format === 'svg' ? 'SVG Vector' : 'PNG Social'})
 				</span>
 				<div class="flex flex-wrap items-center gap-2">
+					{#if ondownload}
+						<Button color="neutral" variant="outline" size="xs" onclick={ondownload}>
+							Download {studioState.format === 'svg' ? 'SVG' : 'PNG'}
+						</Button>
+					{/if}
 					<Button color="neutral" variant="soft" size="xs" onclick={copyImageUrl}>Copy URL</Button>
-					<Button color="neutral" variant="soft" size="xs" onclick={copyMarkdownTag}>
+					<Button
+						color={studioState.format === 'svg' ? 'primary' : 'neutral'}
+						variant={studioState.format === 'svg' ? 'solid' : 'soft'}
+						size="xs"
+						onclick={copyMarkdownTag}
+					>
 						Markdown
 					</Button>
-					<Button color="primary" variant="solid" size="xs" onclick={copyMetaTag}>Meta Tag</Button>
+					<Button
+						color={studioState.format === 'svg' ? 'neutral' : 'primary'}
+						variant={studioState.format === 'svg' ? 'soft' : 'solid'}
+						size="xs"
+						onclick={copyMetaTag}
+					>
+						Meta Tag
+					</Button>
 				</div>
 			</div>
 			<CodeBlock

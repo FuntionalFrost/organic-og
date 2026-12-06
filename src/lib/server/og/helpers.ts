@@ -131,7 +131,7 @@ export function escapeXml(unsafe: string | null | undefined): string {
 
 /** Smart Word Wrapping for SVG Text */
 export function wrapSvgText(text: string, maxCharsPerLine: number, maxLines = 3): string[] {
-	if (!text) return [];
+	if (!text || maxLines <= 0) return [];
 	const words = text.trim().split(/\s+/);
 	const lines: string[] = [];
 	let currentLine = '';
@@ -143,10 +143,11 @@ export function wrapSvgText(text: string, maxCharsPerLine: number, maxLines = 3)
 			currentLine += ' ' + word;
 		} else {
 			lines.push(currentLine);
-			currentLine = word;
-			if (lines.length >= maxLines - 1) {
+			if (lines.length >= maxLines) {
+				currentLine = '';
 				break;
 			}
+			currentLine = word;
 		}
 	}
 	if (currentLine && lines.length < maxLines) {

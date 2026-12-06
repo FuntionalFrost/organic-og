@@ -10,7 +10,7 @@
 	class="border-t border-neutral-200 bg-white transition-colors dark:border-neutral-800 dark:bg-neutral-950"
 >
 	<div class="mx-auto max-w-7xl px-8 py-12 md:py-16">
-		<div class="grid grid-cols-1 gap-8 md:grid-cols-4 lg:grid-cols-5">
+		<div class="grid grid-cols-1 gap-8 md:grid-cols-5">
 			<!-- Brand Info -->
 			<div class="space-y-4 md:col-span-2 lg:col-span-2">
 				<OrganicOgLogo size="md" />

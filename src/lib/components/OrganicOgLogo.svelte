@@ -24,7 +24,11 @@
 	};
 </script>
 
-<a href="/" class="inline-flex items-center gap-2.5 font-bold tracking-tight {className}">
+<a
+	href="/"
+	aria-label="Organic-OG Home"
+	class="inline-flex shrink-0 items-center gap-2.5 font-bold tracking-tight {className}"
+>
 	<!-- SVG Logo Emblem: Organic Sprout + OpenGraph Card Canvas -->
 	<div
 		class="relative flex items-center justify-center rounded-lg bg-linear-to-br from-neutral-900 via-neutral-900 to-neutral-950 p-1 shadow-sm ring-1 ring-white/10 transition-transform duration-200 hover:scale-105 dark:bg-[#121215] dark:ring-neutral-800 {sizeMap[
@@ -88,9 +92,9 @@
 
 	{#if showText}
 		<span
-			class="font-bold tracking-tight text-neutral-900 transition-colors dark:text-white {sizeMap[
+			class="font-bold tracking-tight whitespace-nowrap text-neutral-900 transition-colors dark:text-white {sizeMap[
 				size
-			].text} {hideTextOnMobile ? 'hidden sm:inline-block' : ''}"
+			].text} {hideTextOnMobile ? 'max-sm:sr-only sm:inline-block' : ''}"
 		>
 			Organic<span class="text-primary-500">-OG</span>
 		</span>

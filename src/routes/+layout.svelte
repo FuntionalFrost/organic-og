@@ -15,9 +15,6 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
 	<link rel="manifest" href="/site.webmanifest" />
 	<meta name="application-name" content={siteConfig.name} />
-	<meta name="apple-mobile-web-app-title" content={siteConfig.name} />
-	<meta name="apple-mobile-web-app-capable" content="yes" />
-	<meta name="mobile-web-app-capable" content="yes" />
 </svelte:head>
 
 <YaxaApp config={siteConfig} enableDefaultSeo={false}>

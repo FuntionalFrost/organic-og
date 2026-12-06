@@ -77,7 +77,7 @@ export const GET: RequestHandler = async ({ url, request }) => {
 
 		// 2. Check Hybrid Edge Cache
 		const canonical = createCanonicalQueryString(query);
-		const cacheKey = `img_${format}_${await sha256(canonical)}`;
+		const cacheKey = `img_v2_${format}_${await sha256(canonical)}`;
 
 		const cached = await getCachedImage(cacheKey);
 		if (cached) {

@@ -98,6 +98,16 @@ describe('Zero-WASM OpenGraph Template Engine', () => {
 			expect(customSvg).toContain('fill="#f8fafc"');
 		});
 
+		it('wraps multi-line headlines without dropping trailing words on the final line', () => {
+			const githubSvg = getTemplateSvg('github', {
+				...baseProps,
+				title: 'Custom QA Headline for Organic-OG Testing'
+			});
+
+			expect(githubSvg).toContain('Custom QA Headline for');
+			expect(githubSvg).toContain('Organic-OG Testing');
+		});
+
 		it('embeds watermark only when explicitly enabled', () => {
 			const cleanSvg = getTemplateSvg('saas', { ...baseProps, watermark: false });
 			const watermarkedSvg = getTemplateSvg('saas', { ...baseProps, watermark: true });

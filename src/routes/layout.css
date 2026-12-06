@@ -39,6 +39,19 @@
 	color: #e2e8f0;
 }
 
+select,
+select[data-slot='base'] {
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	appearance: none !important;
+	background-image: none !important;
+}
+
+/* Keep top-right toast notifications below the sticky h-14 header */
+.yaxa-toaster {
+	top: 4rem;
+}
+
 .dark input,
 .dark textarea,
 .dark select {

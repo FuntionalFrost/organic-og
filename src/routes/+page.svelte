@@ -50,10 +50,17 @@
 	let isCommandPaletteOpen = $state(false);
 
 	const VALID_TABS = ['studio', 'keys', 'docs', 'analytics'];
+	function selectTab(tab: string, scrollTop = true) {
+		activeTab = tab;
+		if (scrollTop && typeof window !== 'undefined') {
+			window.scrollTo({ top: 0 });
+		}
+	}
+
 	function syncTabFromHash(hashValue?: string) {
 		const hash = (hashValue ?? window.location.hash).replace(/^#/, '');
 		if (VALID_TABS.includes(hash)) {
-			activeTab = hash;
+			selectTab(hash);
 		}
 	}
 
@@ -78,18 +85,10 @@
 
 	// Global keyboard shortcuts matching Nuxt UI via yaxa-svelte
 	useShortcuts({
-		'1': () => {
-			activeTab = 'studio';
-		},
-		'2': () => {
-			activeTab = 'keys';
-		},
-		'3': () => {
-			activeTab = 'docs';
-		},
-		'4': () => {
-			activeTab = 'analytics';
-		},
+		'1': () => selectTab('studio'),
+		'2': () => selectTab('keys'),
+		'3': () => selectTab('docs'),
+		'4': () => selectTab('analytics'),
 		meta_k: () => {
 			isCommandPaletteOpen = !isCommandPaletteOpen;
 		},
@@ -644,25 +643,25 @@
 >
 	<!-- Sticky Navbar Header -->
 	<header
-		class="sticky top-0 z-40 flex h-14 w-full items-center justify-between border-b border-neutral-200 bg-white px-4 transition-colors sm:px-6 dark:border-neutral-800 dark:bg-[#09090b]"
+		class="sticky top-0 z-40 flex h-14 w-full items-center justify-between gap-2 border-b border-neutral-200 bg-white px-3 transition-colors sm:px-5 dark:border-neutral-800 dark:bg-[#09090b]"
 	>
 		<!-- Left: Brand Logo & Navigation Segment -->
-		<div class="flex items-center gap-2 sm:gap-4">
+		<div class="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
 			<OrganicOgLogo size="sm" hideTextOnMobile={true} />
-			<div class="w-auto">
-				<Tabs
-					items={tabItems}
-					bind:value={activeTab}
-					variant="segmented"
-					ui={{
-						tab: 'px-2 py-1 text-xs max-sm:[&>span]:hidden sm:px-3 sm:py-1.5 sm:text-sm'
-					}}
-				/>
-			</div>
+			<Tabs
+				items={tabItems}
+				bind:value={activeTab}
+				variant="segmented"
+				class="w-auto"
+				ui={{
+					root: 'w-auto',
+					tab: 'whitespace-nowrap px-2 py-1 text-xs max-sm:[&>span]:sr-only sm:px-3 sm:py-1.5 sm:text-sm'
+				}}
+			/>
 		</div>
 
 		<!-- Right: Quick Actions, Theme Toggle & Auth -->
-		<div class="flex items-center gap-1.5 sm:gap-2.5">
+		<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
 			<!-- Command Palette Launcher -->
 			<Button
 				color="neutral"
@@ -673,8 +672,8 @@
 				aria-label="Open Command Palette"
 			>
 				<Icon icon={Search} size="xs" />
-				<span class="hidden text-xs lg:inline">Search</span>
-				<Kbd combo={['meta', 'k']} size="xs" class="hidden sm:inline-block" />
+				<span class="hidden text-xs xl:inline">Search</span>
+				<Kbd combo={['meta', 'k']} size="xs" class="hidden md:inline-block" />
 			</Button>
 
 			{#if activeTab === 'studio'}
@@ -684,6 +683,7 @@
 					size="xs"
 					class="hidden gap-1 md:inline-flex"
 					onclick={downloadImage}
+					aria-label="Download OG Asset"
 				>
 					<Icon icon={Download} size="xs" />
 					<span>Download</span>
@@ -694,9 +694,10 @@
 					size="xs"
 					class="gap-1 font-semibold shadow-xs"
 					onclick={copyMetaTag}
+					aria-label="Copy Meta Tag"
 				>
 					<Icon icon={Copy} size="xs" />
-					<span class="hidden sm:inline">Copy Tag</span>
+					<span class="max-sm:sr-only sm:inline">Copy Tag</span>
 				</Button>
 			{:else if activeTab === 'keys'}
 				<Button
@@ -705,9 +706,10 @@
 					size="xs"
 					class="gap-1"
 					onclick={() => invalidateAll()}
+					aria-label="Refresh Keys"
 				>
 					<Icon icon={RefreshCw} size="xs" />
-					<span class="hidden sm:inline">Refresh</span>
+					<span class="max-sm:sr-only sm:inline">Refresh</span>
 				</Button>
 				<Button
 					color="primary"
@@ -715,6 +717,7 @@
 					size="xs"
 					class="gap-1 shadow-xs"
 					onclick={() => (isCreateKeyOpen = true)}
+					aria-label="Create API Key"
 				>
 					<Icon icon={Plus} size="xs" />
 					<span>Create Key</span>
@@ -726,9 +729,10 @@
 					size="xs"
 					class="gap-1"
 					onclick={() => invalidateAll()}
+					aria-label="Refresh Analytics"
 				>
 					<Icon icon={RefreshCw} size="xs" />
-					<span class="hidden sm:inline">Refresh</span>
+					<span class="max-sm:sr-only sm:inline">Refresh</span>
 				</Button>
 			{/if}
 
@@ -786,6 +790,7 @@
 				{signatureToken}
 				{isRendering}
 				baseUrl={data.baseUrl}
+				ondownload={downloadImage}
 			/>
 		{:else if activeTab === 'keys'}
 			<KeysTab keysList={data.keys} ontestRender={testRenderWithKey} onrevokeKey={revokeApiKey} />

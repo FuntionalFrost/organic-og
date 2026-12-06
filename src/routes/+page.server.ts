@@ -38,7 +38,7 @@ export const load: PageServerLoad = async ({ url }) => {
 
 	// 2. Structured SEO metadata for page & JSON-LD
 	const seo = definePageSeo({
-		title: 'Organic-OG — Instant OpenGraph & Social Banner Generator',
+		title: 'Instant OpenGraph & Social Banner Generator',
 		description:
 			'Generate dynamic, branded OpenGraph images on edge runtimes in under 10ms with SvelteKit, Native SVG, and Resvg (Zero-WASM).',
 		ogImage: defaultOgUrl,

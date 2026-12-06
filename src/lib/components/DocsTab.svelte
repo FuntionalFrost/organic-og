@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Card, Button, ButtonGroup, Badge, CodeBlock } from 'yaxa-svelte';
+	import { Card, Button, Badge, CodeBlock } from 'yaxa-svelte';
 	import type { StudioState } from '#lib/types/dashboard.js';
 	import {
 		generateCurlSnippet,
@@ -207,57 +207,55 @@
 			>
 				Live SDK Snippets (Synced with Studio)
 			</h2>
-			<div class="no-scrollbar max-w-full overflow-x-auto pb-1">
-				<ButtonGroup>
-					<Button
-						variant={docLanguage === 'curl' ? 'solid' : 'outline'}
-						color="primary"
-						size="xs"
-						onclick={() => (docLanguage = 'curl')}
-					>
-						cURL
-					</Button>
-					<Button
-						variant={docLanguage === 'typescript' ? 'solid' : 'outline'}
-						color="primary"
-						size="xs"
-						onclick={() => (docLanguage = 'typescript')}
-					>
-						TypeScript
-					</Button>
-					<Button
-						variant={docLanguage === 'nextjs' ? 'solid' : 'outline'}
-						color="primary"
-						size="xs"
-						onclick={() => (docLanguage = 'nextjs')}
-					>
-						Next.js
-					</Button>
-					<Button
-						variant={docLanguage === 'python' ? 'solid' : 'outline'}
-						color="primary"
-						size="xs"
-						onclick={() => (docLanguage = 'python')}
-					>
-						Python
-					</Button>
-					<Button
-						variant={docLanguage === 'svelte' ? 'solid' : 'outline'}
-						color="primary"
-						size="xs"
-						onclick={() => (docLanguage = 'svelte')}
-					>
-						SvelteKit / HTML
-					</Button>
-					<Button
-						variant={docLanguage === 'markdown' ? 'solid' : 'outline'}
-						color="primary"
-						size="xs"
-						onclick={() => (docLanguage = 'markdown')}
-					>
-						Markdown (README)
-					</Button>
-				</ButtonGroup>
+			<div class="flex flex-wrap items-center gap-1.5">
+				<Button
+					variant={docLanguage === 'curl' ? 'solid' : 'outline'}
+					color="primary"
+					size="xs"
+					onclick={() => (docLanguage = 'curl')}
+				>
+					cURL
+				</Button>
+				<Button
+					variant={docLanguage === 'typescript' ? 'solid' : 'outline'}
+					color="primary"
+					size="xs"
+					onclick={() => (docLanguage = 'typescript')}
+				>
+					TypeScript
+				</Button>
+				<Button
+					variant={docLanguage === 'nextjs' ? 'solid' : 'outline'}
+					color="primary"
+					size="xs"
+					onclick={() => (docLanguage = 'nextjs')}
+				>
+					Next.js
+				</Button>
+				<Button
+					variant={docLanguage === 'python' ? 'solid' : 'outline'}
+					color="primary"
+					size="xs"
+					onclick={() => (docLanguage = 'python')}
+				>
+					Python
+				</Button>
+				<Button
+					variant={docLanguage === 'svelte' ? 'solid' : 'outline'}
+					color="primary"
+					size="xs"
+					onclick={() => (docLanguage = 'svelte')}
+				>
+					SvelteKit / HTML
+				</Button>
+				<Button
+					variant={docLanguage === 'markdown' ? 'solid' : 'outline'}
+					color="primary"
+					size="xs"
+					onclick={() => (docLanguage = 'markdown')}
+				>
+					Markdown (README)
+				</Button>
 			</div>
 		</div>
 
@@ -374,38 +372,60 @@
 			URL Parameters Specification
 		</h2>
 		<Card
-			class="overflow-x-auto border border-neutral-200 bg-white p-0 yaxa-surface-elevated dark:border-neutral-800 dark:bg-[#121215]"
+			class="overflow-hidden border border-neutral-200 bg-white p-0 yaxa-surface-elevated dark:border-neutral-800 dark:bg-[#121215]"
 		>
-			<table class="w-full text-left text-sm">
-				<thead
-					class="border-b border-neutral-200 bg-neutral-50 font-mono text-xs text-neutral-600 dark:border-neutral-800 dark:bg-[#0c0c0e] dark:text-neutral-300"
-				>
-					<tr>
-						<th class="p-3.5">Parameter</th>
-						<th class="p-3.5">Type</th>
-						<th class="p-3.5">Default</th>
-						<th class="p-3.5">Description</th>
-					</tr>
-				</thead>
-				<tbody
-					class="divide-y divide-neutral-200 bg-white dark:divide-neutral-800/80 dark:bg-[#121215]"
-				>
-					{#each queryParams as item (item.param)}
-						<tr class="transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
-							<td class="p-3.5 font-mono font-bold text-primary-600 dark:text-primary-400">
+			<!-- Mobile Stacked Cards -->
+			<div class="divide-y divide-neutral-200 sm:hidden dark:divide-neutral-800/80">
+				{#each queryParams as item (item.param)}
+					<div class="space-y-1.5 p-4">
+						<div class="flex flex-wrap items-center justify-between gap-2">
+							<span class="font-mono text-sm font-bold text-primary-600 dark:text-primary-400">
 								{item.param}
-							</td>
-							<td class="p-3.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-								{item.type}
-							</td>
-							<td class="p-3.5 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-								{item.default}
-							</td>
-							<td class="p-3.5 text-xs text-neutral-800 dark:text-neutral-200">{item.desc}</td>
+							</span>
+							<span class="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+								{item.type} · default: {item.default}
+							</span>
+						</div>
+						<p class="text-xs leading-relaxed text-neutral-700 dark:text-neutral-200">
+							{item.desc}
+						</p>
+					</div>
+				{/each}
+			</div>
+
+			<!-- Desktop Table -->
+			<div class="hidden overflow-x-auto sm:block">
+				<table class="w-full text-left text-sm">
+					<thead
+						class="border-b border-neutral-200 bg-neutral-50 font-mono text-xs text-neutral-600 dark:border-neutral-800 dark:bg-[#0c0c0e] dark:text-neutral-300"
+					>
+						<tr>
+							<th class="p-3.5">Parameter</th>
+							<th class="p-3.5">Type</th>
+							<th class="p-3.5">Default</th>
+							<th class="p-3.5">Description</th>
 						</tr>
-					{/each}
-				</tbody>
-			</table>
+					</thead>
+					<tbody
+						class="divide-y divide-neutral-200 bg-white dark:divide-neutral-800/80 dark:bg-[#121215]"
+					>
+						{#each queryParams as item (item.param)}
+							<tr class="transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+								<td class="p-3.5 font-mono font-bold text-primary-600 dark:text-primary-400">
+									{item.param}
+								</td>
+								<td class="p-3.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+									{item.type}
+								</td>
+								<td class="p-3.5 font-mono text-xs text-neutral-500 dark:text-neutral-400">
+									{item.default}
+								</td>
+								<td class="p-3.5 text-xs text-neutral-800 dark:text-neutral-200">{item.desc}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
 		</Card>
 	</section>
 </main>

@@ -6,7 +6,7 @@
 	let { data } = $props();
 </script>
 
-<div class="min-h-screen bg-neutral-50 py-8 transition-colors dark:bg-neutral-950">
+<main class="min-h-screen bg-neutral-50 py-8 transition-colors dark:bg-neutral-950">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="mb-6">
 			<Button
@@ -27,4 +27,4 @@
 			<LegalDocument type={data.type} config={siteConfig} />
 		</div>
 	</div>
-</div>
+</main>

@@ -813,9 +813,9 @@
 				</span>
 				<div class="flex flex-wrap items-center gap-2">
 					<Button color="neutral" variant="soft" size="xs" onclick={copyImageUrl}>Copy URL</Button>
-					<Button color="neutral" variant="soft" size="xs" onclick={copyMarkdownTag}
-						>Markdown</Button
-					>
+					<Button color="neutral" variant="soft" size="xs" onclick={copyMarkdownTag}>
+						Markdown
+					</Button>
 					<Button color="primary" variant="solid" size="xs" onclick={copyMetaTag}>Meta Tag</Button>
 				</div>
 			</div>
